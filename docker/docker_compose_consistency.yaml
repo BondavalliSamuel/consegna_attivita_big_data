@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+
+  cassandra1:
+    image: cassandra:4.1
+    container_name: cassandra1
+    hostname: cassandra1
+    environment:
+      - CASSANDRA_CLUSTER_NAME=ConsistencyCluster
+      - CASSANDRA_SEEDS=cassandra1 #definizione seed node.
+      - CASSANDRA_DC=DC1
+      - MAX_HEAP_SIZE=256M
+      - HEAP_NEWSIZE=64M
+    ports:
+      - "9042:9042"
+    networks:
+      - cassandra-net
+
+  cassandra2:
+    image: cassandra:4.1
+    container_name: cassandra2
+    hostname: cassandra2
+    environment:
+      - CASSANDRA_CLUSTER_NAME=ConsistencyCluster
+      - CASSANDRA_SEEDS=cassandra1
+      - CASSANDRA_DC=DC1
+      - MAX_HEAP_SIZE=256M
+      - HEAP_NEWSIZE=64M
+    depends_on:
+      - cassandra1 #Viene avviato dopo che cassandra1 viene avviato.
+    networks:
+      - cassandra-net
+
+  cassandra3:
+    image: cassandra:4.1
+    container_name: cassandra3
+    hostname: cassandra3
+    environment:
+      - CASSANDRA_CLUSTER_NAME=ConsistencyCluster
+      - CASSANDRA_SEEDS=cassandra1
+      - CASSANDRA_DC=DC1
+      - MAX_HEAP_SIZE=256M
+      - HEAP_NEWSIZE=64M
+    depends_on:
+      - cassandra1
+    networks:
+      - cassandra-net
+
+#per creare la rete
+networks:
+  cassandra-net:
+    driver: bridge #switch virtuale

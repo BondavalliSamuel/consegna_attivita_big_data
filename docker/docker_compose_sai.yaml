@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+
+  cassandra1:
+    image: cassandra:5.0
+    container_name: cassandra1
+    hostname: cassandra1
+
+    environment:
+      - CASSANDRA_CLUSTER_NAME=SAICluster
+      - CASSANDRA_SEEDS=cassandra1
+      - CASSANDRA_DC=DC1
+      - MAX_HEAP_SIZE=512M
+      - HEAP_NEWSIZE=128M
+
+    ports:
+      - "9042:9042"
+
+    volumes:
+      - ../profiles:/profiles
+      - ../schema:/schema
+
+    networks:
+      - cassandra-net
+
+networks:
+  cassandra-net:
+    driver: bridge

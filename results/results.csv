@@ -1,0 +1,11 @@
+timestamp,scenario,consistency_level,num_inserts,time_seconds,ops_per_second,success
+2026-06-12 18:15:43,all_nodes,ONE,100000,210.808,474.37,True
+2026-06-12 18:28:11,all_nodes,QUORUM,100000,275.285,363.26,True
+2026-06-12 18:36:19,all_nodes,ALL,100000,273.551,365.56,True
+2026-06-12 18:41:09,all_nodes,ONE,100000,213.9,467.51,True
+2026-06-12 18:45:54,all_nodes,ONE,100000,196.09,509.97,True
+2026-06-12 18:51:02,all_nodes,QUORUM,100000,269.706,370.77,True
+2026-06-12 19:39:17,all_nodes,ALL,100000,264.043,378.73,True
+2026-06-12 19:43:22,node_down,ONE,100000,140.291,712.81,True
+2026-06-12 19:46:57,node_down,QUORUM,100000,201.704,495.78,True
+2026-06-12 19:50:11,node_down,ALL,100000,175.574,0,False

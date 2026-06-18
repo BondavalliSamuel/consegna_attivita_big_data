@@ -1,0 +1,26 @@
+keyspace: experiment
+
+table: sensor_2i
+
+columnspec:
+  - name: id
+    size: fixed(16)
+
+  - name: sensor_type
+    cluster: uniform(1..4)
+
+  - name: location
+    cluster: uniform(1..8)
+
+  - name: value
+    cluster: uniform(1..100)
+
+  - name: ts
+    cluster: uniform(1..1000000000)
+
+queries:
+  insert:
+    cql: >
+      INSERT INTO sensor_2i
+      (id, sensor_type, location, value, ts)
+      VALUES (uuid(), ?, ?, ?, ?)

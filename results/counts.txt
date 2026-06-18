@@ -1,0 +1,42 @@
+
+==================================================
+sensor_noindex
+
+ count
+--------
+ 100000
+
+(1 rows)
+
+Warnings :
+Aggregation query used without partition key
+
+
+
+==================================================
+sensor_2i
+
+ count
+--------
+ 100000
+
+(1 rows)
+
+Warnings :
+Aggregation query used without partition key
+
+
+
+==================================================
+sensor_sai
+
+ count
+--------
+ 100000
+
+(1 rows)
+
+Warnings :
+Aggregation query used without partition key
+
+
